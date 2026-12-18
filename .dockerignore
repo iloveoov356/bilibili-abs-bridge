@@ -1,0 +1,10 @@
+node_modules
+data
+tests
+.git
+.github
+.DS_Store
+*.log
+DESIGN.md
+docker-compose.yml
+config.example.yaml

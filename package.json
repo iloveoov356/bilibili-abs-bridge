@@ -1,0 +1,23 @@
+{
+  "name": "bilibili-abs-bridge",
+  "version": "1.0.0",
+  "description": "Proxy service bridging Bilibili collections, favorites, and videos into an Audiobookshelf audiobook",
+  "type": "module",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "js-yaml": "^4.1.0"
+  },
+  "devDependencies": {
+    "supertest": "^7.0.0",
+    "vitest": "^3.0.9"
+  }
+}

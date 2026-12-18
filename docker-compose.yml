@@ -1,0 +1,14 @@
+services:
+  bilibili-abs-bridge:
+    image: ghcr.io/iloveoov356/bilibili-abs-bridge:latest
+    # 如需本地构建可取消下方注释
+    # build: .
+    container_name: bilibili-abs-bridge
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - DATA_DIR=/app/data
+      - TZ=Asia/Shanghai
+    volumes:
+      - ./data:/app/data

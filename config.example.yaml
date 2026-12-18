@@ -1,0 +1,61 @@
+# bilibili-abs-bridge 配置模板
+# 复制此文件为 data/config.yaml 并填入你的真实配置（data/ 目录已加入 .gitignore，不会提交到仓库）
+
+server:
+  port: 3000
+  username: "admin"
+  password: "change-me-password"
+  token: "change-me-secret-token"
+
+book:
+  id: "item_bilibili_merged"
+  title: "我的 B 站有声书"
+  author: "Bilibili 合集"
+  description: "由 bilibili-abs-bridge 聚合的 B 站音频合集"
+  cover: "" # 留空则自动使用第一个视频封面
+
+bilibili:
+  # 从浏览器登录 B 站后复制 Cookie（建议至少包含 SESSDATA、bili_jct、DedeUserID）
+  cookie: "SESSDATA=your_sessdata; bili_jct=your_bili_jct; DedeUserID=your_uid"
+
+cache:
+  enabled: true
+  max_size_mb: 1024 # 本地 .m4a 音频缓存上限（MB），超出后按 atime 自动清理最旧文件
+
+sources:
+  # 1. UP 主合集（collection / season）
+  - type: "collection"
+    name: "示例合集"
+    mid: 12345678
+    season_id: 123456
+    sort: "asc" # asc | desc | date_asc | date_desc
+    exclude:
+      - "BV1xx411c7mD"
+    exclude_keywords:
+      - "预告"
+      - "番外"
+    custom_order:
+      - "BV1ab411c7mE"
+
+  # 2. 收藏夹（favorite）
+  - type: "favorite"
+    name: "示例收藏夹"
+    media_id: 987654321
+    sort: "desc"
+    exclude: []
+    exclude_keywords: []
+    custom_order: []
+
+  # 3. 视频列表/系列（series）
+  # - type: "series"
+  #   name: "示例系列"
+  #   mid: 12345678
+  #   series_id: 112233
+  #   sort: "asc"
+
+  # 4. 单视频或多分 P 视频（video）
+  - type: "video"
+    name: "示例单视频"
+    bvid: "BV1yy411c7mF"
+    sort: "asc"
+    exclude_keywords: []
